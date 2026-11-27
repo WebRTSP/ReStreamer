@@ -92,7 +92,7 @@ bool AgentClientSession::authorize(
         return false;
 
     for(const auto& [userName, password]: _config->passwd) {
-        if(credentials.userName == userName && credentials.accessToken == password)
+        if(credentials.accessId == userName && credentials.accessToken == password)
             return true;
     }
 

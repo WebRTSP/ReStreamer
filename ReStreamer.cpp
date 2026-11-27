@@ -112,7 +112,7 @@ void ClientDisconnected(const Config& config, WsClient& client)
             if(config->signallingServer.has_value()) {
                 client->connectAsAgent(
                     config->clientId,
-                    config->signallingServer->agentId,
+                    config->signallingServer->accessId,
                     config->signallingServer->accessToken);
             }
 
@@ -465,7 +465,7 @@ int ReStreamerMain(
     std::deque<RecordConfig> cleanupList;
     std::deque<std::pair<std::string, std::string>> monitorList;
 
-#if defined(BUILD_AS_CAMERA_STREAMER) 
+#if defined(BUILD_AS_CAMERA_STREAMER)
     const std::optional<CameraConfig>& cameraConfig = config.cameraConfig;
     std::optional<GstCameraStreamer::VideoResolution> resolution;
     std::optional<unsigned> framerate;
@@ -650,7 +650,7 @@ int ReStreamerMain(
         if(signallingClient && config.signallingServer.has_value()) {
             signallingClient->connectAsAgent(
                 config.clientId,
-                config.signallingServer->agentId,
+                config.signallingServer->accessId,
                 config.signallingServer->accessToken);
         }
 

@@ -14,7 +14,7 @@
 #include "RtStreaming/WebRTCConfig.h"
 
 
-struct SignallingServer : public WsClientConfig, public WsClientCredentials
+struct SignallingServer : public WsClientConfig, public rtsp::Credentials
 {
     std::string uri;
 };
