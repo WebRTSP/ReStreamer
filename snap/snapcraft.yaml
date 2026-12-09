@@ -21,8 +21,8 @@ platforms:
   arm64:
 
 layout:
-  /opt/${SNAPCRAFT_PROJECT_NAME}/lib:
-    symlink: $SNAP/opt/${SNAPCRAFT_PROJECT_NAME}/lib
+  /opt/${CRAFT_PROJECT_NAME}/lib:
+    symlink: $SNAP/opt/${CRAFT_PROJECT_NAME}/lib
 
 parts:
   meson-deps:
@@ -43,7 +43,7 @@ parts:
       - nasm
       - libsrtp2-dev
     meson-parameters:
-      - --prefix=/opt/${SNAPCRAFT_PROJECT_NAME}
+      - --prefix=/opt/${CRAFT_PROJECT_NAME}
       - --buildtype=release
       - -Dbase=enabled
       - -Dgood=enabled
@@ -84,7 +84,7 @@ parts:
       - TURN_NO_PROMETHEUS: "yes"
     autotools-configure-parameters:
       - --prefix=/opt/coturn
-      - --turndb=/var/snap/${SNAPCRAFT_PROJECT_NAME}/common
+      - --turndb=/var/snap/${CRAFT_PROJECT_NAME}/common
     build-packages:
       - libevent-dev
       - libsqlite3-dev
@@ -106,12 +106,12 @@ parts:
     source-type: git
     source: .
     build-environment:
-      - PKG_CONFIG_PATH: ${SNAPCRAFT_STAGE}/opt/${SNAPCRAFT_PROJECT_NAME}/lib/pkgconfig:${SNAPCRAFT_STAGE}/opt/${SNAPCRAFT_PROJECT_NAME}/lib/${CRAFT_ARCH_TRIPLET_BUILD_FOR}/pkgconfig:${PKG_CONFIG_PATH:+:${PKG_CONFIG_PATH}}
-      - LD_LIBRARY_PATH: ${SNAPCRAFT_STAGE}/opt/${SNAPCRAFT_PROJECT_NAME}/lib/${CRAFT_ARCH_TRIPLET_BUILD_FOR}:${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
+      - PKG_CONFIG_PATH: ${CRAFT_STAGE}/opt/${CRAFT_PROJECT_NAME}/lib/pkgconfig:${CRAFT_STAGE}/opt/${CRAFT_PROJECT_NAME}/lib/${CRAFT_ARCH_TRIPLET_BUILD_FOR}/pkgconfig:${PKG_CONFIG_PATH:+:${PKG_CONFIG_PATH}}
+      - LD_LIBRARY_PATH: ${CRAFT_STAGE}/opt/${CRAFT_PROJECT_NAME}/lib/${CRAFT_ARCH_TRIPLET_BUILD_FOR}:${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
     cmake-generator: Ninja
     cmake-parameters:
       - -DCMAKE_BUILD_TYPE=Release
-      - -DCMAKE_INSTALL_PREFIX=/opt/${SNAPCRAFT_PROJECT_NAME}
+      - -DCMAKE_INSTALL_PREFIX=/opt/${CRAFT_PROJECT_NAME}
     override-pull: |
         craftctl default
         craftctl set version="$(git describe --always)"
@@ -139,7 +139,7 @@ parts:
       - libasan8
 apps:
   ReStreamer:
-    command: opt/${SNAPCRAFT_PROJECT_NAME}/bin/ReStreamer
+    command: opt/${CRAFT_PROJECT_NAME}/bin/ReStreamer
     daemon: simple
     plugs:
       - network-bind
