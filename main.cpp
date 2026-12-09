@@ -25,6 +25,10 @@
 #include "Signalling/Log.h"
 #include "Signalling/Config.h"
 
+#if defined(SSDP_SUPPORT) && (defined(BUILD_AS_CAMERA_STREAMER) || defined(BUILD_AS_V4L2_RESTREAMER))
+#include "SSDP/SSDP.h"
+#endif
+
 #include "Log.h"
 #include "ReStreamer.h"
 #include "stun.h"
@@ -641,10 +645,18 @@ int main(int argc, char *argv[])
     if(!LoadConfig(&httpConfig, &config, basePath))
         return -1;
 
+    spdlog::set_level(config.logLevel);
+
     if(!LoadClientId(&config))
         return -1;
 
     Log()->info("Client ID: {}", config.clientId);
+
+#if defined(SSDP_SUPPORT) && (defined(BUILD_AS_CAMERA_STREAMER) || defined(BUILD_AS_V4L2_RESTREAMER))
+    ssdp::Context ssdpContext;
+    if(config.useServerMode())
+        ssdpContext = ssdp::AnnouncePresence(config.clientId, "webrtsp");
+#endif
 
 #if defined(SNAPCRAFT_BUILD) && defined(BUILD_AS_V4L2_RESTREAMER)
     if(!config.edidFilePath.has_value()) {

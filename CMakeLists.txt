@@ -8,6 +8,7 @@ option(CAMERA_STREAMER "Build as camera streamer app" OFF)
 option(V4L2_RESTREAMER "Build as app to restream video from V4L2 device" OFF)
 option(ONVIF_SUPPORT "ONVIF support" ON)
 option(ADDRESS_SANITIZER "Enable address sanitazer" ON)
+option(SSDP_SUPPORT "SSDP support" ON)
 
 if(DEFINED ENV{SNAPCRAFT_PROJECT_NAME})
     add_definitions(-DSNAPCRAFT_BUILD=1)
@@ -31,14 +32,23 @@ if(CAMERA_STREAMER)
 elseif(V4L2_RESTREAMER)
     add_definitions(-DBUILD_AS_V4L2_RESTREAMER=1)
     set(ONVIF_SUPPORT OFF CACHE BOOL "ONVIF not used by V4L2 restreamer" FORCE)
+else()
+    set(SSDP_SUPPORT OFF CACHE BOOL "Regular build doesn't use SSDP" FORCE)
 endif()
 
 if(ONVIF_SUPPORT)
     add_definitions(-DONVIF_SUPPORT=1)
 endif()
 
+if(SSDP_SUPPORT)
+    add_definitions(-DSSDP_SUPPORT=1)
+endif()
+
 add_subdirectory(WebRTSP)
 add_subdirectory(www)
+if(SSDP_SUPPORT)
+    add_subdirectory(SSDP)
+endif()
 
 find_package(Threads REQUIRED)
 find_package(PkgConfig REQUIRED)
@@ -99,6 +109,9 @@ target_include_directories(${PROJECT_NAME} PUBLIC
     ${SPDLOG_INCLUDE_DIRS}
     ${LIBNICE_INCLUDE_DIRS}
 )
+target_compile_options(${PROJECT_NAME} PUBLIC
+    ${SPDLOG_CFLAGS_OTHER}
+)
 target_link_libraries(${PROJECT_NAME}
     ${LIBCONFIG_LIBRARIES}
     ${SPDLOG_LDFLAGS}
@@ -112,6 +125,10 @@ if(CAMERA_STREAMER)
     set_target_properties(${PROJECT_NAME} PROPERTIES OUTPUT_NAME "CameraStreamer")
 elseif(V4L2_RESTREAMER)
     set_target_properties(${PROJECT_NAME} PROPERTIES OUTPUT_NAME "V4L2ReStreamer")
+endif()
+
+if(SSDP_SUPPORT)
+    target_link_libraries(${PROJECT_NAME} SSDP)
 endif()
 
 if(SNAPCRAFT_BUILD)

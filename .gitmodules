@@ -4,3 +4,6 @@
 [submodule "www"]
 	path = www
 	url = https://github.com/WebRTSP/www-ng.git
+[submodule "SSDP"]
+	path = SSDP
+	url = https://github.com/WebRTSP/SSDP.git
