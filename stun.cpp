@@ -2,11 +2,7 @@
 
 #include <string>
 
-#include <sys/types.h>
-#include <sys/socket.h>
 #include <netdb.h>
-
-#include <gio/gio.h>
 
 #include <nice/nice.h>
 #include <stun/usages/bind.h>
