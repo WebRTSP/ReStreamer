@@ -42,6 +42,7 @@ parts:
       - bison
       - nasm
       - libsrtp2-dev
+      - libglib2.0-dev
     meson-parameters:
       - --prefix=/opt/${CRAFT_PROJECT_NAME}
       - --buildtype=release
