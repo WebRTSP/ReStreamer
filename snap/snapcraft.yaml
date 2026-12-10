@@ -113,6 +113,8 @@ parts:
     cmake-parameters:
       - -DCMAKE_BUILD_TYPE=Release
       - -DCMAKE_INSTALL_PREFIX=/opt/${CRAFT_PROJECT_NAME}
+      - -DCMAKE_CXX_FLAGS=-I${CRAFT_STAGE}/opt/${CRAFT_PROJECT_NAME}/include
+      - -DCMAKE_C_FLAGS=-I${CRAFT_STAGE}/opt/${CRAFT_PROJECT_NAME}/include
     override-pull: |
         craftctl default
         craftctl set version="$(git describe --always)"
